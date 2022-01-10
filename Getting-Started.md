@@ -35,4 +35,4 @@ recommend the [QuickBMS](#quick-bms) method.
 Download [UE Viewer](https://www.gildor.org/downloads) from its author's
 website. Download the latest version of UE Viewer for Win32.
 
-![Download UE Viewer](images/ue-viewer-download.png)
+![Download UE Viewer](images/ue-viewer-download-v2.png)
