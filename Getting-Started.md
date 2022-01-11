@@ -37,13 +37,13 @@ need. In this article, I'll be using the following folder structure.
 
 You can use another drive besides C:\\.
 
-- Exports: This is where the exported game files will be kept, and they will be
-  kept in the same structure as they are stored in the `*.pak` files. (e.g.
+- **Exports:** This is where the exported game files will be kept, and they will
+  be kept in the same structure as they are stored in the `*.pak` files. (e.g.
   `Export\End\Content\GameContents\DataObject\Resident\Equipment.uasset`.)
-- Tools: This is where modding tools and applications will be kept. (e.g.
-  `Tools\FF7RDataEditor\`.)
-- Mods: This is where finished, packaged mods will be kept.
-- Workspace: This is where work on each mod will be done. This folder should
+- **Tools:** This is where modding tools and applications will be kept. (e.g.
+  `Tools\ff7r-data-editor-win32-x64\`.)
+- **Mods:** This is where finished, packaged mods will be kept.
+- **Workspace:** This is where work on each mod will be done. This folder should
   contain a folder for each mod you are working on. (e.g.
   `Workspace\MyFirstMod\`.)
 
@@ -187,7 +187,7 @@ extracted files. Navigate to your `Export` folder, then press **Save**.
 
 For each `*.pak` file selected, QuickBMS will pause and prompt you for an
 encryption key. Copy and paste the following text into the QuickBMS window, then
-press <kbd>Enter</kbd>.
+press <kbd>ENTER</kbd>.
 
 ```
 0x23989837645C9D28BA58072B2076E895B853A7C9E1C5591B814C4FD2A2D7B782
@@ -198,3 +198,142 @@ this window to reenter the same encryption key when prompted.
 
 _TODO: Update these instructions to use the command line so that the encryption
 key does not need to be entered for each `*.pak` file._
+
+# Modifying the Game Files with Data Editor
+
+Now you're finally ready to make a mod. For this tutorial, we'll make a mod that
+changes the stats of the Buster Sword so it gives Cloud an additional 99 Attack
+Power instead of the default 22. We'll call this mod `OPBusterSword`.
+
+Download Final Fantasy VII Remake Data Editor from its
+[Releases](https://github.com/jordanbtucker/ff7r-data-editor/releases) page.
+Expand the **Assets** section of the latest realease, then download the
+`ff7r-data-editor-win32-x64.zip` file.
+
+![Data Editor Download](images/data-editor-download.png)
+
+Extract the contents of the zip file to your `Tools` folder. Your `Tools` folder
+should have this structure.
+
+- Tools\\
+  - _(Other modding tools)_
+  - ff7r-data-editor-win32-x64\\
+    - ff7r-data-editor.exe
+    - _(Other Data Editor files)_
+
+Next, we'll set up the mod folder. Create a folder named `OPBusterSword` in your
+`Workspace` folder. Then, copy the `*.uasset` and `*.uexp` files you want to
+modify from your `Export` folder into the `OPBusterSword` folder while keeping
+the same folder structure where those `*.uasset` and `*.uexp` files are located.
+Don't copy all of the `*.uasset` and `*.uexp` files. Only copy the ones you plan
+on modifying and including in your mod.
+
+We'll be modifying `Equipment.uasset` and `Equipment.uexp`, which are located in
+`End\Content\GameContents\DataObject\Resident\`. Your `Workspace` folder should
+have this structure.
+
+- Workspace\\
+  - OPBusterSword\\
+    - End\\
+      - Content\\
+        - GameContents\\
+          - DataObject\\
+            - Resident\\
+              - Equipment.uasset
+              - Equipment.uexp
+
+Run `Tools\ff7r-data-editor-win32-x64\ff7r-data-editor.exe`. You'll be presented
+with a mostly blank window except for a few buttons. Press **Open File**. (You
+can also open files via the **File** menu or by using the keyboard shortcut
+<kbd>CTRL</kbd>+<kbd>O</kbd>.)
+
+![Data Editor Open File](images/data-editor-open-file.png)
+
+A window will open, prompting you to select a `*.uasset` file. Navigate to
+`Workspace\OPBusterSword\End\Content\GameContents\DataObject\Resident\`, select
+`Equipment.uasset`, then press **Open**.
+
+Data Editor will read the entries from `Equipment.uasset` and `Equipment.uexp`
+(the files are linked) and present them on screen.
+
+![Data Editor Entries](images/data-editor-entries.png)
+
+## Anatomy of a DataObject
+
+`Equipment.uexp` contains a `DataObject`, which is a table of information. Each
+row represents an entry in the `DataObject`, and each column represents a
+property for that entry. Some properties are arrays (or lists) of information.
+
+The first column, with the header **#**, represents the index of each entry.
+Each entry in a `DataObject` also has a **Tag**, which Data Editor does not
+support modifying. The remaining columns represent the properties of the entries
+in the `DataObject`, and they may be different depending on `*.uasset` file you
+open.
+
+Each property has a name and a type. All entries in a `DataObject` share the
+same property names and types, but each entry can have a different value for
+each property. The type of the property determines what kinds of values it can
+have.
+
+Properties have three basic types:
+
+- **Strings** (or text). These cannot be modified by Data Editor yet.
+- **Numbers** of different allowed ranges. These can be modified within their
+  allowed ranges, but Data Editor cannot change the number's range yet.
+- **Names**, which are text values restricted to a list contained in the
+  `*.uasset` file. These can be changed to other names in the list, but Data
+  Editor cannot add or remove names from the list yet.
+- **Arrays** (or lists). All values in an array share the same type. (i.e. an
+  array can have numbers, or an array can have names, but an array cannot have
+  both numbers and names.) Array property names end with **\_Array**. Array
+  values can be modified, but Data Editor cannot modify the size or type of
+  arrays yet.
+
+Values that cannot be modified are displayed with a dimmer color. Notice in this
+example that **IconName** cannot be modified while **BuyValue** and **CanSale**
+can.
+
+![Data Editor Modifiable vs Not](images/data-editor-modifiable-vs-not.png)
+
+Some string values are stored as IDs that reference other text. (e.g. the ID
+`$Item_W_TSW_0001` references the text `Buster Sword`.) Data Editor
+automatically displays the referenced text instead of the ID by default.
+Referenced text is displayed in _italics_ while IDs are not. You can switch
+between displaying IDs and referenced text by checking or unchecking **Show text
+IDs instead of their values**. You can also hover over the text to see its ID or
+value.
+
+![Data Editor Text IDs vs Values](images/data-editor-text-ids-vs-values.png)
+
+## Modifying DataObject Values
+
+Now that you understand how a `DataObject` is structured, let's make some
+changes to `Equipment.uexp`. Find the entry for _Buster Sword_. (Ensure **Show
+text IDs instead of their values** is unchecked.) Note that its index is **0**.
+
+Next, scroll to the right to find the **AttackAdd** column. The property headers
+and index column will stay in place as you scroll to help you keep track of
+which value you're modifying. You can also use <kbd>TAB</kbd>,
+<kbd>SHIFT</kbd>+<kbd>TAB</kbd>, and the arrow keys to navigate the values.
+Change the value to `99`, then press <kbd>TAB</kbd>.
+
+![Data Editor Changed Value](images/data-editor-changed-value.png)
+
+Notice that the value gets a green border indicating that the value has been
+changed from its original value (at least since the last time this file was
+opened).
+
+Now, change the value to 3 billion (`3000000000`). Notice that that value gets a
+red border indicating an error. Hover over the value to see that the value must
+be within a specific range for that property.
+
+![Data Editor Invalid Value](images/data-editor-invalid-value.png)
+
+Change the value back to `99`, then press **Save File**. (You can also use the
+**File** menu or the keyboard shortcut <kbd>CTRL</kbd>+<kbd>S</kbd>.)
+
+A window will open, prompting you to choose where to save your file. Ensure you
+are in `Workspace\OPBusterSword\End\Content\GameContents\DataObject\Resident\`
+and overwrite the `Equipment.uexp` file.
+
+Now your mod is ready to package into a `*.pak` file.
