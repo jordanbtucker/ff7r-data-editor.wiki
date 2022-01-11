@@ -15,8 +15,7 @@ With the `*.uasset` and `*.uexp` files extracted, you'll be able to use Final
 Fantasy VII Remake Data Editor to make changes to values in those files.
 
 Finally, to test those changes in-game, you'll need to create a `*.pak` file for
-your mod. The primary tool to do that is
-[UnrealPak](https://github.com/allcoolthingsatoneplace/UnrealPakTool).
+your mod. The primary tool to do that is UnrealPak.
 
 I highly recommend joining the [OpenFF7R](https://discord.com/invite/2DGrfZYt)
 Discord server if you need additional help after reading this article. You can
