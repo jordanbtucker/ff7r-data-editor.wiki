@@ -1,9 +1,9 @@
 # Overview
 
-To get started with the Final Fantasy VII Remake Data Editor to make a mod,
-you'll need to understand a few topics and set up some tools. This is an
-overview of the workflow. Details on how to set up these tools will be provided
-further down the page.
+To get started with Final Fantasy VII Remake Data Editor to make a mod, you'll
+need to understand a few topics and set up some tools. This is an overview of
+the workflow. Details on how to set up these tools will be provided further down
+the page.
 
 The Data Editor works on the raw `*.uasset` and `*.uexp` game files. Those files
 are contained inside the `*.pak` files in the game's installation folder. There
@@ -11,7 +11,7 @@ are two primary tools used to extract the `*.uasset` and `*.uexp` files from the
 `*.pak` files, [UE Viewer](https://www.gildor.org/en/projects/umodel) (also
 known as UModel) and [QuickBMS](http://aluigi.altervista.org/quickbms.htm).
 
-With the `*.uasset` and `*.uexp` file extracted, you'll be able to use the Final
+With the `*.uasset` and `*.uexp` files extracted, you'll be able to use Final
 Fantasy VII Remake Data Editor to make changes to values in those files.
 
 Finally, to test those changes in-game, you'll need to create a `*.pak` file for
@@ -41,7 +41,7 @@ You can use another drive besides C:\\.
   kept in the same structure as they are stored in the `*.pak` files. (e.g.
   `Export\End\Content\GameContents\DataObject\Resident\Equipment.uasset`.)
 - Tools: This is where modding tools and applications will be kept. (e.g.
-  `Tools\ff7r-data-editor-win32-x64\`.)
+  `Tools\FF7RDataEditor\`.)
 - Mods: This is where finished, packaged mods will be kept.
 - Workspace: This is where work on each mod will be done. This folder should
   contain a folder for each mod you are working on. (e.g.
@@ -50,10 +50,10 @@ You can use another drive besides C:\\.
 # Extracting the Game Files
 
 There are two primary tools to used to extract the raw `*.uasset` and `*.uexp`
-files from the game's `*pak` files. For the purposes of using the Data Editor,
-[UE Viewer](#ue-viewer) is recommended since it allows you to choose which files
-you want to extract. If you want to extract _all_ of the game's files, then I
-recommend the [QuickBMS](#quick-bms) method.
+files from the game's `*.pak` files. For the purposes of using Data Editor,
+[UE Viewer](#ue-viewer) is recommended since it allows you to browse and choose
+which files you want to extract. If you want to extract _all_ of the game's
+files, then I recommend the [QuickBMS](#quick-bms) method.
 
 ## UE Viewer
 
@@ -66,7 +66,7 @@ website. Download the latest version of UE Viewer for Win32.
 ![Download UE Viewer](images/ue-viewer-download-v2.png)
 
 The download is a zip file named `umodel_win32.zip`. Extract its contents to
-`Tools\UEViewer`. Your `Tools` folder should have this structure.
+`Tools\UEViewer\`. Your `Tools` folder should have this structure.
 
 - Tools\\
   - UEViewer\\
@@ -92,7 +92,7 @@ Now, you're ready to extract the `*.uasset` and `*.uexp` files from the game's
 `*.pak` files.
 
 Run `Tools\UEViewer\umodel_FFVII_intergrade_v2.exe`. Press the browse folder
-button and select the folder where Final Fantasy VII Remake is installed. (The
+button, and select the folder where Final Fantasy VII Remake is installed. (The
 default location is `C:\Program Files\Epic Games\FFVIIRemakeIntergrade\`.)
 Finally, press **OK**.
 
@@ -145,7 +145,7 @@ website.
 ![QuickBMS Download](images/quickbms-download.png)
 
 The download is a zip file name `quickbms.zip`. Extract its contents to
-`Tools\QuickBMS`. Your `Tools` folder should have this structure.
+`Tools\QuickBMS\`. Your `Tools` folder should have this structure.
 
 - Tools\\
   - QuickBMS\\
@@ -170,13 +170,13 @@ to your `QuickBMS` folder. Your `Tools` folder should have this structure.
     - _(Original QuickBMS files)_
     - unreal_tournament_4_0.4.25b.bms
 
-Run `quickbms_4gb_files.exe`. A window will open, prompting you to choose a BMS
-script. Select `unreal_tournament_4_0.4.25b.bms` in your `QuickBMS` folder, then
-press **Open**.
+Run `Tools\QuickBMS\quickbms_4gb_files.exe`. A window will open, prompting you
+to choose a BMS script. Select `unreal_tournament_4_0.4.25b.bms` in your
+`QuickBMS` folder, then press **Open**.
 
 Another window will open, prompting you to choose the `*.pak` files you want to
 extract. Navigate to your game's `Paks` folder. (The default location is
-`C:\Program Files\Epic Games\FFVIIRemakeIntergrade\End\Content\Paks`.) Select
+`C:\Program Files\Epic Games\FFVIIRemakeIntergrade\End\Content\Paks\`.) Select
 all of the game's `*.pak` files. They should start with `pakchunk0`. Do not
 select any other `*.pak` files in case you have any mods installed. Finally,
 press **Open**.
@@ -195,5 +195,5 @@ press <kbd>Enter</kbd>.
 Each `*.pak` file will take some time to extract, so make sure to come back to
 this window to reenter the same encryption key when prompted.
 
-TODO: Update these instructions to use the command line so that the encryption
-key does not need to be entered for each `_.pak` file.
+_TODO: Update these instructions to use the command line so that the encryption
+key does not need to be entered for each `*.pak` file._
