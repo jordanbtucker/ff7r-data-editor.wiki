@@ -137,7 +137,7 @@ This will save the `*.uasset` and `*.uexp` files for the selected packages. Your
 QuickBMS can be used to fully extract the contents of `*.pak` files. Follow
 these steps to extract _all_ of the game files for Final Fantasy VII Remake.
 
-Note: You'll need around 200 GB of free space to extract the entire game.
+**Note:** You'll need around 200 GB of free space to extract the entire game.
 
 Download [QuickBMS](http://aluigi.altervista.org/quickbms.htm) from its author's
 website.
@@ -161,10 +161,8 @@ The download is a zip file name `quickbms.zip`. Extract its contents to
 
 Next, download the [BMS script](resources/unreal_tournament_4_0.4.25b.bms) used
 for extracting the game files. (You may need to right-click the link to save
-it.)
-
-This download is a BMS script named `unreal_tournament_4_0.4.25b.bms`. Save it
-to your `QuickBMS` folder. Your `Tools` folder should have this structure.
+it.) This download is a BMS script named `unreal_tournament_4_0.4.25b.bms`. Save
+it to your `QuickBMS` folder. Your `Tools` folder should have this structure.
 
 - Tools\\
   - QuickBMS\\
@@ -337,3 +335,48 @@ are in `Workspace\OPBusterSword\End\Content\GameContents\DataObject\Resident\`
 and overwrite the `Equipment.uexp` file.
 
 Now your mod is ready to package into a `*.pak` file.
+
+# Packaging Your Mod
+
+In order for the game to recognize the changes you make to `*.uasset` and
+`*.uexp` files, they must be packaged into a `*.pak` file and put into your
+game's `Paks` folder. The primary tool for packing a mod is UnrealPak.
+
+Download [UnrealPak](resources/unrealpak.zip). The download is a zip file named
+`unrealpak.zip`. (The file was originally a `*.rar` file from
+[FluffyQuack's website](https://www.fluffyquack.com/), but I've repackaged it as
+a `*.zip` file so it can be extracted by Windows Explorer.) Extract the contents
+of the zip file to `Tools\UnrealPak\`. Your `Tools` folder should have this
+structure.
+
+- Tools\\
+  - _(Other modding tools)_
+  - UnrealPak\\
+    - readme.txt
+    - UnrealPak-With-Compression.bat
+    - UnrealPak-Without-Compression.bat
+    - UnrealPak.exe
+    - UnrealUnpak.bat
+
+Next, drag the mod folder inside your `Workspace` folder onto
+`UnrealPak-Without-Compression.bat`. (e.g. if your mod folder is
+`Workspace\OPBusterSword\`, drag the `OPBusterSword` folder onto
+`UnrealPak-Without-Compression.bat`.)
+
+This will create a `*.pak` file with the same name as your mod folder inside
+your `Workspace` folder. (e.g. it will create `Workspace\OPBusterSword.pak`.)
+Copy the `*.pak` file into your game's `Paks\~mods\` folder. (The default
+location is
+`C:\Program Files\Epic Games\FFVIIRemakeIntergrade\End\Content\Paks\~mods\`.) If
+the `~mods` folder does not exist, create it.
+
+**Note:** You can put `*.pak` files into any location beneath the game's `Paks`
+folder, however the order of the files matters. Mod `*.pak` files should be
+loaded after the game's `*.pak` files, so putting mod `*.pak` files inside
+`Paks\~mods\` ensures that they are loaded last.
+
+**Note:** When creating a `*.pak` file with UnrealPak, a folder named `Engine`
+will be created in your `Modding` folder (if you set up your folder structure as
+recommended in
+[Setting Up Your Folder Structure](#setting-up-your-folder-structure)). This is
+a side effect, and you can safely delete the `Engine` folder.
