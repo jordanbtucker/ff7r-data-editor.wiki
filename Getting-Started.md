@@ -160,7 +160,8 @@ The download is a zip file name `quickbms.zip`. Extract its contents to
     - reimport3_localizations.bat
 
 Next, download the [BMS script](resources/unreal_tournament_4_0.4.25b.bms) used
-for extracting the game files.
+for extracting the game files. (You may need to right-click the link to save
+it.)
 
 This download is a BMS script named `unreal_tournament_4_0.4.25b.bms`. Save it
 to your `QuickBMS` folder. Your `Tools` folder should have this structure.
