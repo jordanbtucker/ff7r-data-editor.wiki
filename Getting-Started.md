@@ -57,6 +57,9 @@ recommend the [QuickBMS](#quick-bms) method.
 
 ## UE Viewer
 
+UE Viewer can be used to browse `*.pak` files and extract specific packages
+(`*.uasset` and related files).
+
 Download [UE Viewer](https://www.gildor.org/downloads) from its author's
 website. Download the latest version of UE Viewer for Win32.
 
@@ -88,7 +91,7 @@ Your `Tools` folder should have this structure.
 Now, you're ready to extract the `*.uasset` and `*.uexp` files from the game's
 `*.pak` files.
 
-Run `Tools\UEViewer\umodel_FFVII_intergrade_v2.exe`. Click the browse folder
+Run `Tools\UEViewer\umodel_FFVII_intergrade_v2.exe`. Press the browse folder
 button and select the folder where Final Fantasy VII Remake is installed. (The
 default location is `C:\Program Files\Epic Games\FFVIIRemakeIntergrade\`.)
 Finally, press **OK**.
@@ -128,3 +131,69 @@ This will save the `*.uasset` and `*.uexp` files for the selected packages. Your
           - Resident\\
             - Equipment.uasset
             - Equipment.uexp
+
+## QuickBMS
+
+QuickBMS can be used to fully extract the contents of `*.pak` files. Follow
+these steps to extract _all_ of the game files for Final Fantasy VII Remake.
+
+Note: You'll need around 200 GB of free space to extract the entire game.
+
+Download [QuickBMS](http://aluigi.altervista.org/quickbms.htm) from its author's
+website.
+
+![QuickBMS Download](images/quickbms-download.png)
+
+The download is a zip file name `quickbms.zip`. Extract its contents to
+`Tools\QuickBMS`. Your `Tools` folder should have this structure.
+
+- Tools\\
+  - QuickBMS\\
+    - changelog.txt
+    - quickbms_4gb_files.exe
+    - quickbms.exe
+    - quickbms.txt
+    - reimport_4gb_files.bat
+    - reimport.bat
+    - reimport2_4gb_files.bat
+    - reimport2.bat
+    - reimport3_localizations.bat
+
+Next, download the [BMS script](resources/unreal_tournament_4_0.4.25b.bms) used
+for extracting the game files.
+
+This download is a BMS script named `unreal_tournament_4_0.4.25b.bms`. Save it
+to your `QuickBMS` folder. Your `Tools` folder should have this structure.
+
+- Tools\\
+  - QuickBMS\\
+    - _(Original QuickBMS files)_
+    - unreal_tournament_4_0.4.25b.bms
+
+Run `quickbms_4gb_files.exe`. A window will open, prompting you to choose a BMS
+script. Select `unreal_tournament_4_0.4.25b.bms` in your `QuickBMS` folder, then
+press **Open**.
+
+Another window will open, prompting you to choose the `*.pak` files you want to
+extract. Navigate to your game's `Paks` folder. (The default location is
+`C:\Program Files\Epic Games\FFVIIRemakeIntergrade\End\Content\Paks`.) Select
+all of the game's `*.pak` files. They should start with `pakchunk0`. Do not
+select any other `*.pak` files in case you have any mods installed. Finally,
+press **Open**.
+
+A third window will open, prompting you to choose where you want to save the
+extracted files. Navigate to your `Export` folder, then press **Save**.
+
+For each `*.pak` file selected, QuickBMS will pause and prompt you for an
+encryption key. Copy and paste the following text into the QuickBMS window, then
+press <kbd>Enter</kbd>.
+
+```
+0x23989837645C9D28BA58072B2076E895B853A7C9E1C5591B814C4FD2A2D7B782
+```
+
+Each `*.pak` file will take some time to extract, so make sure to come back to
+this window to reenter the same encryption key when prompted.
+
+TODO: Update these instructions to use the command line so that the encryption
+key does not need to be entered for each `_.pak` file.
