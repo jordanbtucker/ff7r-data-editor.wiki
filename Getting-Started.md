@@ -158,19 +158,19 @@ The download is a zip file name `quickbms.zip`. Extract its contents to
     - reimport2.bat
     - reimport3_localizations.bat
 
-Next, download the [BMS script](resources/unreal_tournament_4_0.4.25b.bms) used
-for extracting the game files. (You may need to right-click the link to save
-it.) This download is a BMS script named `unreal_tournament_4_0.4.25b.bms`. Save
-it to your `QuickBMS` folder. Your `Tools` folder should have this structure.
+Next, download the [BMS script](resources/ff7r.bms) used for extracting the game
+files. (You may need to right-click the link to save it.) This download is a BMS
+script named `ff7r.bms`. Save it to your `QuickBMS` folder. Your `Tools` folder
+should have this structure.
 
 - Tools\\
   - QuickBMS\\
     - _(Original QuickBMS files)_
-    - unreal_tournament_4_0.4.25b.bms
+    - ff7r.bms
 
 Run `Tools\QuickBMS\quickbms_4gb_files.exe`. A window will open, prompting you
-to choose a BMS script. Select `unreal_tournament_4_0.4.25b.bms` in your
-`QuickBMS` folder, then press **Open**.
+to choose a BMS script. Select `ff7r.bms` in your `QuickBMS` folder, then press
+**Open**.
 
 Another window will open, prompting you to choose the `*.pak` files you want to
 extract. Navigate to your game's `Paks` folder. (The default location is
@@ -182,19 +182,8 @@ press **Open**.
 A third window will open, prompting you to choose where you want to save the
 extracted files. Navigate to your `Export` folder, then press **Save**.
 
-For each `*.pak` file selected, QuickBMS will pause and prompt you for an
-encryption key. Copy and paste the following text into the QuickBMS window, then
-press <kbd>ENTER</kbd>.
-
-```
-0x23989837645C9D28BA58072B2076E895B853A7C9E1C5591B814C4FD2A2D7B782
-```
-
-Each `*.pak` file will take some time to extract, so make sure to come back to
-this window to reenter the same encryption key when prompted.
-
-_TODO: Update these instructions to use the command line so that the encryption
-key does not need to be entered for each `*.pak` file._
+Each `*.pak` file will take several minutes to extract depending on your
+computer's resources.
 
 # Modifying the Game Files with Data Editor
 
