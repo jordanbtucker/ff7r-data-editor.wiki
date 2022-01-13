@@ -347,9 +347,9 @@ structure.
     - UnrealUnpak.bat
 
 Next, drag the mod folder inside your `Workspace` folder onto
-`UnrealPak-Without-Compression.bat`. (e.g. if your mod folder is
+`UnrealPak-With-Compression.bat`. (e.g. if your mod folder is
 `Workspace\OPBusterSword\`, drag the `OPBusterSword` folder onto
-`UnrealPak-Without-Compression.bat`.)
+`UnrealPak-With-Compression.bat`.)
 
 This will create a `*.pak` file with the same name as your mod folder inside
 your `Workspace` folder. (e.g. it will create `Workspace\OPBusterSword.pak`.)
