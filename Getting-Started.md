@@ -77,8 +77,8 @@ The download is a zip file named `umodel_win32.zip`. Extract its contents to
     - umodel_64.exe
 
 Next, you'll need to download an
-[updated version of UE Viewer](https://drive.google.com/file/d/1x4OfQXszI6LOeL5Iz6PKqbmhzIYVwaeN/view?usp=sharing)
-patched for Final Fantasy VII Remake. This will download a zip file named
+[updated version of UE Viewer](resources/umodel_FFVII_intergrade_v3.zip) patched
+for Final Fantasy VII Remake. This will download a zip file named
 `umodel_FFVII_intergrade_v2.zip`. Extract its contents to `Tools\UEViewer\`.
 Your `Tools` folder should have this structure.
 
