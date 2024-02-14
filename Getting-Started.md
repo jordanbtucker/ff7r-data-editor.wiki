@@ -52,7 +52,7 @@ There are two primary tools to used to extract the raw `*.uasset` and `*.uexp`
 files from the game's `*.pak` files. For the purposes of using Data Editor,
 [UE Viewer](#ue-viewer) is recommended since it allows you to browse and choose
 which files you want to extract. If you want to extract _all_ of the game's
-files, then I recommend the [QuickBMS](#quick-bms) method.
+files, then I recommend the [QuickBMS](#quickbms) method.
 
 ## UE Viewer
 
